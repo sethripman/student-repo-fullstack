@@ -25,3 +25,11 @@ Use console.log() to write the proper output to the command line.
 // 14
 // fizzbuzz
 // ...
+const fizzBuzz = n => {
+    for(let i = 1; i <= n; i++) {
+        console.log((i % 3 ? '' : 'Fizz') + (i % 5 ? '' : 'Buzz') || i);
+    }
+};
+
+
+fizzBuzz(100);
