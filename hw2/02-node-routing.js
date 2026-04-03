@@ -12,20 +12,55 @@ const port = process.env.PORT || 5001;
 // For other routes, such as http://localhost:5001/other, this exercise should return a status code 404 with '404 - page not found' in html format
 
 const server = http.createServer((req, res) => {
-  const routes = [
-    'welcome',
-    'redirect',
-    'redirected',
-    'cache',
-    'cookie',
-    'other',
-  ];
+    switch(req.url) {
+        case '/': {
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.write('Node Routing Exercise');
+            break;
+        }
+        case '/welcome': {
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.write('welcome to the welcome page!');
+            break;
+        }
+        case '/redirect': {
+            res.writeHead(302, { Location: '/redirected' });
+            break;
+        }
+        case '/redirected': {
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.write(
+                `redirected from ${req.url} - whether you wanted it or not, you're here!`,
+            );
+            break;
+        }
+        case '/cache': {
+            res.writeHead(200, {
+                'Content-Type': 'text/html',
+                'Cache-Control': 'max-age=86400',
+            });
+            res.write('this resource was cached');
+            break;
+        }
+        case '/cookie': {
+            res.writeHead(200, {
+                'Content-Type': 'text/html',
+                'Set-Cookie': 'hello=world',
+            });
+            res.write('cookies... yummm');
+            break;
+        }
+        default: {
+            res.writeHead(404, { 'Content-Type': 'text/html' });
+            res.write('404 - page not found');
+            break;
+        }
+    }
+    res.end();
 
-  res.writeHead(200, { 'Content-Type': 'text/html' });
-  res.write('Node Routing Exercise');
-  res.end();
 });
 
+
 server.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
+    console.log(`Server running at http://localhost:${port}`);
 });
